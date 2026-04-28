@@ -252,7 +252,6 @@
                     <p class="text-sm text-gray-600 mb-6">เพื่อให้ระบบสามารถส่งข้อความแจ้งเตือนถึงคุณได้ กรุณาเพิ่มเพื่อนและเชื่อมต่อบัญชี</p>
                     
                     <div class="space-y-3">
-                        <!-- ปุ่มใหม่: ดึงลิงก์จากตั้งค่าระบบมาเปิดเพื่อเพิ่มเพื่อน -->
                         <button type="button" onclick="addSchoolLineFriend()" class="bg-white text-[#00B900] border-2 border-[#00B900] px-6 py-3 rounded-xl font-bold hover:bg-green-50 w-full flex items-center justify-center gap-2 transition-all">
                             <i class="fas fa-user-plus text-xl"></i> 1. กดเพิ่มเพื่อนโรงเรียน
                         </button>
@@ -991,7 +990,8 @@
             sessionStorage.setItem('ns_pending_reg', JSON.stringify(payload));
 
             if (!liff.isLoggedIn()) {
-                liff.login({ redirectUri: window.location.href });
+                // เอา redirectUri ออก เพื่อให้ LIFF วิ่งกลับไปที่ Endpoint URL ที่ตั้งไว้ในระบบ ป้องกัน Error 404
+                liff.login();
             } else {
                 window.location.reload(); 
             }
